@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Kumbh Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: hsl(185, 75%, 39%); /* Example background color */
+    background-image: url('./images/bg-pattern-top.svg'), url('./images/bg-pattern-bottom.svg');
+    background-repeat: no-repeat;
+    background-position: right 52vw bottom 35vh, left 48vw top 52vh; /* Adjust as needed for specific design */
+}
+
+/* Profile Card Styling */
+.profile-card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 350px; /* Base width for desktop */
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    position: relative; /* For positioning background patterns within the card if desired */
+}
+
+.card-header {
+    background-image: url('./images/bg-pattern-card.svg');
+    background-size: cover;
+    height: 140px;
+}
+
+.profile-image img {
+    border-radius: 50%;
+    border: 5px solid white;
+    margin-top: -50px; /* Overlap with header */
+    position: relative;
+    z-index: 1;
+}
+
+.profile-info {
+    padding: 20px;
+}
+
+.profile-info h1 {
+    font-size: 1.5rem;
+    color: hsl(229, 23%, 23%);
+    margin-bottom: 5px;
+}
+
+.profile-info .age {
+    font-weight: 400;
+    color: hsl(227, 10%, 46%);
+}
+
+.profile-info .location {
+    color: hsl(227, 10%, 46%);
+    font-size: 0.9rem;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 0;
+    border-top: 1px solid hsl(0, 0%, 90%);
+}
+
+.stat-item .stat-value {
+    font-weight: 700;
+    color: hsl(229, 23%, 23%);
+    font-size: 1.2rem;
+}
+
+.stat-item .stat-label {
+    font-size: 0.8rem;
+    color: hsl(227, 10%, 46%);
+    margin-top: 5px;
+}
+
+/* Media Queries for Responsiveness */
+
+/* Mobile devices (smaller than 768px) */
+@media (max-width: 767px) {
+    body {
+        background-position: center top -200px, center bottom -200px; /* Adjust background for mobile */
+    }
+
+    .profile-card {
+        width: 90%; /* Adjust width for smaller screens */
+        max-width: 320px; /* Prevent card from getting too wide on small screens */
+    }
+
+    .profile-image img {
+        margin-top: -40px; /* Smaller overlap for mobile */
+        width: 80px; /* Adjust profile image size */
+    }
+
+    .profile-info h1 {
+        font-size: 1.3rem;
+    }
+
+    .profile-info .location {
+        font-size: 0.8rem;
+    }
+
+    .profile-stats {
+        padding: 15px 0;
+    }
+
+    .stat-item .stat-value {
+        font-size: 1rem;
+    }
+
+    .stat-item .stat-label {
+        font-size: 0.7rem;
+    }
+}
+
+/* Desktop devices (larger than 768px) */
+@media (min-width: 768px) {
+    /* Styles already defined above are generally for desktop, but you can add specific overrides here if needed */
+    .profile-card {
+        width: 350px; /* Specific desktop width */
+    }
+    /* You might refine background-position here for larger screens if needed */
+    body {
+        background-position: right 52vw bottom 35vh, left 48vw top 52vh;
+    }
+}
